@@ -1,0 +1,231 @@
+.dashboard-container {
+    padding: 6rem 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 4rem;
+}
+
+.dashboard-title {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: 2.5rem;
+    color: var(--neon-blue);
+    text-shadow: 2px 2px 0px #000;
+    -webkit-text-stroke: 1px #000;
+    margin-bottom: 2rem;
+}
+
+/* Loyalty / Power-Up Programme */
+.loyalty-panel {
+    border-color: var(--action-orange);
+    box-shadow: 8px 8px 0px rgba(255, 61, 0, 0.4);
+}
+
+.rank-info {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    margin-bottom: 2rem;
+    background-color: var(--bg-dark);
+    padding: 1.5rem;
+    border-radius: 8px;
+    border: var(--ink-border-thin);
+}
+
+.rank-badge {
+    background-color: var(--cyber-purple);
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 4px solid var(--action-orange);
+    box-shadow: var(--cel-shadow-sm);
+    transform: rotate(-10deg);
+}
+
+.rank-level {
+    font-weight: 900;
+    font-size: 1.5rem;
+    font-style: italic;
+    -webkit-text-stroke: 1px #000;
+}
+
+.rank-details h3 {
+    font-size: 2rem;
+    color: var(--action-orange);
+    text-shadow: 1px 1px 0px #000;
+}
+
+.rank-details p {
+    color: rgba(255, 255, 255, 0.7);
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+
+.limit-break-container {
+    background-color: var(--bg-dark);
+    padding: 2rem;
+    border-radius: 8px;
+    border: var(--ink-border-thin);
+}
+
+.limit-break-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 1rem;
+}
+
+.limit-break-title {
+    font-size: 1.8rem;
+    font-weight: 900;
+    font-style: italic;
+    color: #fff;
+    text-shadow: 0 0 10px var(--neon-blue);
+}
+
+.xp-text {
+    font-weight: 900;
+    font-size: 1.2rem;
+    color: var(--action-orange);
+}
+
+.progress-track {
+    height: 30px;
+    background-color: #000;
+    border: 3px solid #333;
+    border-radius: 15px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: inset 0 5px 10px rgba(0, 0, 0, 0.8);
+    margin-bottom: 1rem;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--neon-blue), var(--cyber-purple), var(--action-orange));
+    border-radius: 12px;
+    position: relative;
+    overflow: hidden;
+}
+
+.progress-glow {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 50px;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.8), transparent);
+    filter: blur(5px);
+    transform: skewX(-20deg);
+}
+
+.reward-text {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 700;
+    color: #888;
+}
+
+/* The Armory Collection Gallery */
+.armory-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 2rem;
+}
+
+.armory-card {
+    background-color: var(--bg-panel);
+    border: var(--ink-border-thin);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: var(--cel-shadow-sm);
+    transition: all 0.3s;
+}
+
+.armory-card.unlocked {
+    border-color: var(--neon-blue);
+}
+
+.armory-card.locked {
+    border-color: #333;
+    opacity: 0.7;
+    filter: grayscale(100%);
+}
+
+.armory-image-container {
+    height: 300px;
+    width: 100%;
+    position: relative;
+    background-color: #0d0d0d;
+}
+
+.armory-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Silhouette logic for locked items */
+.armory-card.locked .armory-image {
+    filter: brightness(0) invert(0);
+    /* Black silhouette */
+}
+
+.lock-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(0, 0, 0, 0.4);
+}
+
+.armory-info {
+    padding: 1.5rem;
+    background-color: var(--bg-dark);
+    border-top: var(--ink-border-thin);
+}
+
+.armory-info h4 {
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+    line-height: 1.2;
+}
+
+.armory-card.unlocked .armory-info h4 {
+    color: var(--neon-blue);
+}
+
+.armory-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.purchased-date {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #aaa;
+}
+
+.purchased-price {
+    font-size: 1.2rem;
+    font-weight: 900;
+    color: var(--action-orange);
+}
+
+.locked-text {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #555;
+    font-style: italic;
+    letter-spacing: 2px;
+}

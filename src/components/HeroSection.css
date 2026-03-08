@@ -1,0 +1,315 @@
+.hero-container {
+    min-height: 60vh;
+    padding: 4rem 2rem;
+    background-image:
+        linear-gradient(rgba(10, 10, 12, 0.8), rgba(10, 10, 12, 1)),
+        url('https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?q=80&w=1974&auto=format&fit=crop');
+    background-size: cover;
+    background-position: center;
+    border-bottom: var(--ink-border);
+    box-shadow: inset 0 -10px 20px rgba(0, 0, 0, 0.5);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Speed lines effect behind hero */
+.hero-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: repeating-linear-gradient(45deg,
+            transparent,
+            transparent 10px,
+            rgba(255, 255, 255, 0.03) 10px,
+            rgba(255, 255, 255, 0.03) 20px);
+    z-index: 0;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 800px;
+}
+
+.hero-title {
+    font-size: 5rem;
+    line-height: 1;
+    margin-bottom: 1rem;
+    text-shadow: 4px 4px 0px var(--cyber-purple);
+    -webkit-text-stroke: 2px #000;
+    transform: skewX(-5deg);
+}
+
+.text-orange {
+    color: var(--action-orange);
+}
+
+.hero-subtitle {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 3rem;
+    color: #ccc;
+    text-shadow: 2px 2px 0px #000;
+}
+
+.giant-btn {
+    font-size: 1.8rem;
+    padding: 1.2rem 3rem;
+    border-width: 4px;
+}
+
+/* Modal Styles */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(5px);
+    z-index: 1000;
+}
+
+.modal-card {
+    width: 90%;
+    max-width: 450px;
+    background-color: var(--bg-panel);
+    background-image: radial-gradient(rgba(255, 255, 255, 0.05) 15%, transparent 16%),
+        radial-gradient(rgba(255, 255, 255, 0.05) 15%, transparent 16%);
+    background-size: 20px 20px;
+    background-position: 0 0, 10px 10px;
+    border: 4px solid var(--neon-blue);
+    box-shadow: 15px 15px 0px rgba(0, 229, 255, 0.2);
+}
+
+.close-btn {
+    position: absolute;
+    top: -15px;
+    right: -15px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: var(--action-orange);
+    color: white;
+    border: var(--ink-border-thin);
+    font-weight: 900;
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 4px 4px 0px #000;
+    z-index: 10;
+    padding: 0;
+}
+
+.modal-header h2 {
+    font-size: 2rem;
+    color: var(--neon-blue);
+    text-align: center;
+    margin-bottom: 0.5rem;
+    -webkit-text-stroke: 1px #000;
+}
+
+.divider-line {
+    height: 4px;
+    background-color: var(--cyber-purple);
+    margin-bottom: 2rem;
+    width: 100%;
+    position: relative;
+}
+
+.divider-line::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: -8px;
+    width: 20px;
+    height: 20px;
+    background-color: var(--action-orange);
+    transform: rotate(45deg);
+    border: 2px solid #000;
+}
+
+.login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.input-group label {
+    display: block;
+    font-weight: 900;
+    font-style: italic;
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+    color: var(--text-main);
+    text-shadow: 1px 1px 0px #000;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 1rem;
+    background-color: rgba(0, 0, 0, 0.5);
+    border: var(--ink-border-thin);
+    border-radius: 6px;
+    color: white;
+    font-family: inherit;
+    font-size: 1.1rem;
+    box-sizing: border-box;
+}
+
+.input-group input:focus {
+    outline: none;
+    border-color: var(--neon-blue);
+    box-shadow: 0 0 10px rgba(0, 229, 255, 0.5);
+}
+
+.w-full {
+    width: 100%;
+}
+
+.submit-btn {
+    margin-top: 1rem;
+    font-size: 1.4rem;
+    background-color: var(--neon-blue);
+    color: #000;
+}
+
+/* Modal Tab Toggles */
+.modal-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.tab-btn {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    font-size: 1.2rem;
+    font-weight: 700;
+    cursor: pointer;
+    padding: 0.5rem 1rem;
+    transition: all 0.2s;
+    text-shadow: 1px 1px 0px #000;
+}
+
+.tab-btn.active {
+    color: var(--action-orange);
+    -webkit-text-stroke: 1px #000;
+    border-bottom: 3px solid var(--action-orange);
+}
+
+.tab-btn:hover:not(.active) {
+    color: var(--text-main);
+}
+
+/* Scrollable Form Content */
+.form-content {
+    max-height: 60vh;
+    overflow-y: auto;
+    padding-right: 10px;
+    /* Custom Scrollbar */
+}
+
+.form-content::-webkit-scrollbar {
+    width: 8px;
+}
+
+.form-content::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 4px;
+}
+
+.form-content::-webkit-scrollbar-thumb {
+    background: var(--cyber-purple);
+    border-radius: 4px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.full-width {
+    grid-column: 1 / -1;
+}
+
+/* Avatar Feature Styles */
+.avatar-preview-container {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 1rem;
+}
+
+.avatar-preview {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    border: 4px solid var(--neon-blue);
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    box-shadow: 0 0 15px rgba(0, 229, 255, 0.3);
+}
+
+.avatar-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.avatar-placeholder {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    font-weight: 700;
+    font-style: italic;
+}
+
+.camera-view {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.avatar-video {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid var(--action-orange);
+    box-shadow: 0 0 15px rgba(255, 60, 0, 0.4);
+    transform: scaleX(-1);
+    /* Mirror camera */
+}
+
+.camera-actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.small-btn {
+    padding: 0.4rem 0.8rem;
+    font-size: 0.9rem;
+}
+
+.cancel-btn {
+    background-color: var(--bg-dark);
+    color: white;
+    border: var(--ink-border-thin);
+}
+
+.cancel-btn:hover {
+    background-color: #333;
+    color: var(--action-orange);
+}

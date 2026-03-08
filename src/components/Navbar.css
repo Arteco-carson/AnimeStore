@@ -1,0 +1,138 @@
+.navbar-container {
+    background-color: var(--bg-panel);
+    border-bottom: var(--ink-border);
+    box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.4);
+    padding: 1rem 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.navbar-logo h1 {
+    font-size: 2.5rem;
+    color: var(--neon-blue);
+    text-shadow: 2px 2px 0px #000;
+    -webkit-text-stroke: 1px #000;
+    transform: skewX(-5deg);
+}
+
+.navbar-nav {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+}
+
+.scouter-search {
+    position: relative;
+    width: 350px;
+    background-color: var(--bg-dark);
+    border: var(--ink-border-thin);
+    border-radius: 4px;
+    padding: 0.5rem 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    transition: all 0.3s;
+    overflow: hidden;
+}
+
+.scouter-search.active {
+    border-color: var(--neon-blue);
+    box-shadow: 0 0 10px rgba(0, 229, 255, 0.3), inset 0 0 10px rgba(0, 229, 255, 0.1);
+}
+
+.scouter-search input {
+    background: transparent;
+    border: none;
+    color: var(--text-main);
+    font-family: inherit;
+    font-style: italic;
+    font-weight: 700;
+    font-size: 1rem;
+    width: 100%;
+    outline: none;
+    letter-spacing: 2px;
+}
+
+.scouter-search input::placeholder {
+    color: rgba(255, 255, 255, 0.3);
+}
+
+.search-icon {
+    color: var(--neon-blue);
+}
+
+.scouter-hud-element {
+    position: absolute;
+    opacity: 0.5;
+    transition: opacity 0.3s;
+}
+
+.scouter-search.active .scouter-hud-element {
+    opacity: 1;
+}
+
+.top-left {
+    top: 2px;
+    left: 2px;
+}
+
+.bottom-right {
+    bottom: 2px;
+    right: 2px;
+}
+
+.power-level-scan {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 2px;
+    background-color: var(--neon-blue);
+    width: 100%;
+    transform-origin: left;
+    box-shadow: 0 0 8px var(--neon-blue);
+}
+
+/* Loot Bag */
+.cart-icon-container {
+    position: relative;
+    cursor: pointer;
+}
+
+.loot-bag {
+    background-color: var(--cyber-purple);
+    padding: 0.8rem;
+    border: var(--ink-border-thin);
+    border-radius: 50%;
+    box-shadow: var(--cel-shadow-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s, box-shadow 0.2s;
+    color: #fff;
+}
+
+.loot-bag:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--cel-shadow);
+    background-color: #c94cff;
+}
+
+.cart-badge {
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    background-color: var(--action-orange);
+    color: #fff;
+    border: 2px solid #000;
+    border-radius: 50%;
+    width: 25px;
+    height: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    font-weight: 900;
+    padding: 0;
+    box-shadow: 2px 2px 0px #000;
+}
